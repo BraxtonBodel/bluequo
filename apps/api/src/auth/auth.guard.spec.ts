@@ -20,8 +20,7 @@ describe('AuthGuard', () => {
             }),
         } as ExecutionContext;
 
-        expect(() => guard.canActivate(mockContext)).toThrow(UnauthorizedException);
-        expect(() => guard.canActivate(mockContext)).toThrowError('No hay sesión activa');
+        expect(() => guard.canActivate(mockContext)).toThrow(new UnauthorizedException('No hay sesión activa'));
     });
 
     it('should throw UnauthorizedException if token verification fails', () => {
@@ -35,8 +34,7 @@ describe('AuthGuard', () => {
             throw new Error();
         });
 
-        expect(() => guard.canActivate(mockContext)).toThrow(UnauthorizedException);
-        expect(() => guard.canActivate(mockContext)).toThrowError('Sesión inválida o expirada');
+        expect(() => guard.canActivate(mockContext)).toThrow(new UnauthorizedException('Sesión inválida o expirada'));
     });
 
     it('should return true and attach payload to request if token is valid', () => {
