@@ -1,0 +1,27 @@
+service: bluequo-api
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: us-east-1
+  memorySize: 512
+  timeout: 10
+  environment:
+    # Estas variables se inyectarán en la Lambda desde el entorno local o CI/CD al desplegar
+    DATABASE_URL: ${env:DATABASE_URL}
+    REQRES_BASE_URL: ${env:REQRES_BASE_URL}
+    JWT_SECRET: ${env:JWT_SECRET}
+
+functions:
+  api:
+    # Al compilar NestJS ('npm run build'), todo el código TS de 'src/' va a 'dist/'
+    # El archivo de entrada será 'dist/serverless.js' y la función exportada 'handler'
+    handler: dist/serverless.handler
+    events:
+      # API Gateway: Atrapa cualquier ruta y métod HTTP y lo redirige a nuestro handler
+      - http:
+          method: ANY
+          path: /
+      - http:
+          method: ANY
+          path: '{proxy+}'
